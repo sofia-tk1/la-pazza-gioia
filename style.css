@@ -1,0 +1,499 @@
+/* =========================================================
+   La Pazza Gioia - reproduction
+   - brun très foncée   : #2b2826
+   - beige (carte + menu mobile)  : #d0c8bc
+   - texte clair                  : #ffffff
+   ========================================================= */
+
+/* ---------- Remise a zéro ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Alegreya Sans", sans-serif;
+  font-size: 19px;
+  line-height: 1.5;
+  color: #ffffff;
+  background-color: #2b2826;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------- Boutons "BOOK A TABLE" ---------- */
+.btn {
+  display: inline-block;
+  padding: 13px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 2px solid currentColor;
+  transition: opacity 0.2s;
+}
+
+.btn:hover {
+  opacity: 0.7;
+}
+
+.btn-header,
+.btn-light {
+  color: #ffffff;
+}
+
+.btn-dark {
+  color: #2b2826;
+}
+
+.btn-filled {
+  color: #2b2826;
+  background-color: #f4f1ec;
+  border-color: #f4f1ec;
+  padding: 15px 19px;
+}
+
+/* =========================================================
+   EN-TETE 
+   ========================================================= */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  padding: 26px 58px;
+}
+
+.logo img {
+  width: 175px;
+}
+
+.nav {
+  margin-left: auto;          /* pousse la navigation a droite */
+  display: flex;
+  gap: 19px;
+}
+
+.nav a {
+  font-size: 17px;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  opacity: 0.7;
+}
+
+/* La page est soulignée dans la navigation */
+.nav a.active {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-left: 30px;
+}
+
+.insta {
+  display: flex;
+  color: #ffffff;
+}
+
+/* La case à cocher est toujours invisible */
+.menu-toggle {
+  display: none;
+}
+
+/* Bouton en haut a droite : cachée sur ordi */
+.burger {
+  display: none;
+  margin-left: auto;
+  width: 36px;
+  height: 20px;
+  cursor: pointer;
+  position: relative;
+}
+
+.burger span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background-color: #ffffff;
+  transition: transform 0.3s, top 0.3s;
+}
+
+.burger span:nth-child(1) { top: 4px; }
+.burger span:nth-child(2) { top: 14px; }
+
+/* Quand la case est cochée (=menu ouvert).
+   Le signe ~ veut dire : "un élément qui vient juste après" */
+.menu-toggle:checked ~ .header .burger span:nth-child(1) { top: 9px; transform: rotate(45deg); width: 70%; left: 15%; }
+.menu-toggle:checked ~ .header .burger span:nth-child(2) { top: 9px; transform: rotate(-45deg); width: 70%; left: 15%; }
+.menu-toggle:checked ~ .header .burger span { background-color: #2b2826; }
+
+
+
+/* ---------- Menu plein Écran (téléphone) ---------- */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background-color: #d0c8bc;
+  color: #000000;
+  padding-top: 130px;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+}
+
+/* Case cochée : le menu plein écran qui s'affiche */
+.menu-toggle:checked ~ .mobile-menu {
+  display: flex;
+}
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.mobile-nav a {
+  font-size: 32px;
+  text-decoration: none;
+}
+
+.mobile-menu .insta {
+  color: #000000;
+  margin-top: 40px;
+}
+
+.mobile-menu .btn {
+  margin-top: 70px;
+  font-size: 15px;
+  padding: 16px 30px;
+}
+
+/* =========================================================
+   PHOTOS HORIZONTAL
+   ========================================================= */
+.photo {
+  height: 620px;
+  /* la 1ère photo commence tout en haut */
+  background-size: cover;
+  background-position: center;
+}
+
+.photo-1 {
+  background-image: url("https://images.squarespace-cdn.com/content/v1/65302c6f435161152880f165/f833a29b-6f9f-4e5a-85e4-d2a2e218ff2c/LaPazzaGioia_11.jpg?format=2500w");
+  background-position: center 60%;
+}
+
+.photo-2 {
+  background-image: url("https://images.squarespace-cdn.com/content/v1/65302c6f435161152880f165/2980ed48-a9f2-4db9-8c01-e1db8375f040/LaPazzaGioia_14.jpg?format=2500w");
+  background-position: center 80%;
+}
+
+.photo-3 {
+  background-image: url("https://images.squarespace-cdn.com/content/v1/65302c6f435161152880f165/9491264a-1077-48e6-8066-d5ebaab6d2cf/LaPazzaGioia_15.jpg?format=2500w");
+}
+
+/* =========================================================
+   PRÉSENTATION
+   ========================================================= */
+.intro {
+  background-color: #2b2826;
+  padding: 120px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.intro-text {
+  max-width: 540px;
+}
+
+.intro h3 {
+  font-size: 34px;
+  font-weight: 300;
+  margin-bottom: 26px;
+}
+
+.intro p {
+  font-size: 20px;
+  margin-bottom: 18px;
+}
+
+.intro p:nth-of-type(1) {
+  font-size: 16px;            /* "Ristorante-Pizzeria" en plus petit */
+}
+
+/* Sur ordi le bouton est sous le texte */
+.intro .btn {
+  order: 2;
+  margin-top: 30px;
+}
+
+/* =========================================================
+   LA CARTE 
+   ========================================================= */
+.menu {
+  background-color: #d0c8bc;
+  color: #2b2826;
+  padding: 120px 20px 140px;
+}
+
+.menu h2 {
+  text-align: center;
+  font-size: 44px;
+  font-weight: 300;
+  margin-bottom: 60px;
+}
+
+.menu details {
+  max-width: 760px;
+  margin: 0 auto;
+  border-bottom: 1px solid rgba(43, 40, 38, 0.4);
+}
+
+.menu details:first-of-type {
+  border-top: 1px solid rgba(43, 40, 38, 0.4);
+}
+
+.menu summary {
+  list-style: none;           /* enlève la petite flèche  */
+  cursor: pointer;
+  position: relative;
+  padding: 30px 40px 30px 0;
+  font-size: 24px;
+  font-weight: 300;
+}
+
+.menu summary::-webkit-details-marker {
+  display: none;              /* flèche sur Safari */
+}
+
+/* Le "+"  */
+.menu summary::before,
+.menu summary::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 24px;
+  height: 1px;
+  background-color: #2b2826;
+  transition: transform 0.3s;
+}
+
+.menu summary::after {
+  transform: rotate(90deg);
+}
+
+/* Quand c'est ouvert, le "+" devient "-" */
+.menu details[open] summary::after {
+  transform: rotate(0deg);
+}
+
+.dishes {
+  padding: 10px 0 30px 114px;
+}
+
+.dishes {
+  font-size: 15px;
+}
+
+/* Textes d'intro (Pizza, Vegan Pizza, Panuozzi) */
+.intro-dish {
+  margin-bottom: 16px;
+}
+
+/* Nom du plat + prix */
+.dish-name {
+  margin-top: 40px;
+  margin-bottom: 16px;
+}
+
+.dish-name:first-child {
+  margin-top: 0;
+}
+
+/* Liste des plats */
+.dishes ul {
+  padding-left: 40px;
+}
+
+.dishes li {
+  margin-bottom: 12px;
+}
+
+/* =========================================================
+   PAGES MENU ET GALLERY ( en beige )
+   ========================================================= */
+.page-beige main {
+  background-color: #d0c8bc;
+}
+
+/* Sur la page Menu, la carte commence plus bas  */
+.menu-page {
+  padding-top: 250px;
+}
+
+/* Galerie */
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 52px 68px;
+  max-width: 1170px;
+  margin: 0 auto;
+  padding: 260px 20px 100px;
+}
+
+.gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 5;     /* format verticale */
+  object-fit: cover;       /* remplit la case sans déformer la photo */
+}
+
+/* =========================================================
+   PIED DE PAGE
+   ========================================================= */
+.footer {
+  position: relative;
+  background-color: #2b2826;
+  padding: 70px 58px 100px;
+  min-height: 830px;
+  display: grid;
+  grid-template-columns: 1.6fr 1.45fr 1fr;
+  grid-template-rows: auto 1fr;
+  align-items: start;
+}
+
+.footer h4 {
+  font-size: 26px;
+  font-weight: 300;
+  margin-bottom: 26px;
+}
+
+.footer p {
+  font-size: 17px;
+}
+
+.footer-col > p + p {
+  margin-top: 16px;
+}
+
+
+.footer-btn {
+  grid-column: 3;
+  grid-row: 2;
+  justify-self: start;
+  align-self: end;
+}
+
+/* =========================================================
+   VERSION TÉLÉPHONE (Écran de moins de 800px)
+   ========================================================= */
+@media (max-width: 800px) {
+
+  .header {
+    padding: 26px 24px;
+  }
+
+  .logo img {
+    width: 140px;
+  }
+
+  .nav,
+  .header-actions {
+    display: none;            /* cacher sur téléphone */
+  }
+
+  .burger {
+    display: block;
+  }
+
+
+  .photo {
+    height: 460px;
+  }
+
+  .photo-1 {
+    height: 540px;
+  }
+
+  /* Sur téléphone,on voit le centre des photos, */
+  .photo-2,
+  .photo-3 {
+    background-position: center;
+  }
+
+  .menu-page {
+    padding-top: 150px;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;   /* une seule colonne */
+    gap: 20px;
+    padding: 140px 24px 60px;
+  }
+
+  .intro {
+    padding: 70px 24px;
+  }
+
+  /* Sur téléphone le bouton est au-dessus du texte */
+  .intro .btn {
+    order: 0;
+    margin: 0 0 60px;
+  }
+
+  .menu {
+    padding: 80px 24px;
+  }
+
+  .menu summary {
+    font-size: 20px;
+    padding: 24px 40px 24px 0;
+  }
+
+  .dishes {
+    padding-left: 30px;
+  }
+
+  .footer {
+    grid-template-columns: 1fr 1fr;
+    padding: 50px 24px 60px;
+    min-height: 0;
+    gap: 40px 20px;
+  }
+
+  .footer-btn {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 10px;
+  }
+
+  /* "Follow" passe sous le book table */
+  .footer-col:nth-child(3) {
+    grid-column: 1;
+    grid-row: 3;
+  }
+}
